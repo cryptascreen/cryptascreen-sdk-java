@@ -28,7 +28,7 @@ public final class SettingsResource {
     }
 
     /**
-     * Review / block thresholds of the calling tenant (defaults 40 / 70 until changed; paid plans).
+     * Review / block thresholds of the calling tenant (paid plans).
      *
      * @return the result
      */

@@ -35,6 +35,12 @@ import java.util.List;
  * @param validity validity
  * @param evaluationId evaluationId
  * @param vendorLayers vendorLayers
+ * @param scoreBreakdown scoreBreakdown
+ * @param breakdownVersion breakdownVersion
+ * @param notAnalyzed notAnalyzed
+ * @param thresholdOutcome thresholdOutcome
+ * @param thresholdOutcomeReason thresholdOutcomeReason
+ * @param thresholds thresholds
  */
 public record ScreeningResponse(
         String address,
@@ -64,7 +70,13 @@ public record ScreeningResponse(
         String evidenceVersion,
         ResultValidity validity,
         String evaluationId,
-        List<VendorLayer> vendorLayers
+        List<VendorLayer> vendorLayers,
+        ScoreBreakdown scoreBreakdown,
+        String breakdownVersion,
+        List<NotAnalyzedItem> notAnalyzed,
+        String thresholdOutcome,
+        String thresholdOutcomeReason,
+        ThresholdsApplied thresholds
 ) {
 
     /**
@@ -106,6 +118,12 @@ public record ScreeningResponse(
         private ResultValidity validity;
         private String evaluationId;
         private List<VendorLayer> vendorLayers;
+        private ScoreBreakdown scoreBreakdown;
+        private String breakdownVersion;
+        private List<NotAnalyzedItem> notAnalyzed;
+        private String thresholdOutcome;
+        private String thresholdOutcomeReason;
+        private ThresholdsApplied thresholds;
 
         private Builder() {}
 
@@ -418,12 +436,78 @@ public record ScreeningResponse(
         }
 
         /**
+         * Sets scoreBreakdown.
+         *
+         * @param v the value
+         * @return this builder
+         */
+        public Builder scoreBreakdown(ScoreBreakdown v) {
+            this.scoreBreakdown = v;
+            return this;
+        }
+
+        /**
+         * Sets breakdownVersion.
+         *
+         * @param v the value
+         * @return this builder
+         */
+        public Builder breakdownVersion(String v) {
+            this.breakdownVersion = v;
+            return this;
+        }
+
+        /**
+         * Sets notAnalyzed.
+         *
+         * @param v the value
+         * @return this builder
+         */
+        public Builder notAnalyzed(List<NotAnalyzedItem> v) {
+            this.notAnalyzed = v;
+            return this;
+        }
+
+        /**
+         * Sets thresholdOutcome.
+         *
+         * @param v the value
+         * @return this builder
+         */
+        public Builder thresholdOutcome(String v) {
+            this.thresholdOutcome = v;
+            return this;
+        }
+
+        /**
+         * Sets thresholdOutcomeReason.
+         *
+         * @param v the value
+         * @return this builder
+         */
+        public Builder thresholdOutcomeReason(String v) {
+            this.thresholdOutcomeReason = v;
+            return this;
+        }
+
+        /**
+         * Sets thresholds.
+         *
+         * @param v the value
+         * @return this builder
+         */
+        public Builder thresholds(ThresholdsApplied v) {
+            this.thresholds = v;
+            return this;
+        }
+
+        /**
          * Builds the record.
          *
          * @return the record
          */
         public ScreeningResponse build() {
-            return new ScreeningResponse(address, chain, coverage, riskScore, riskLevel, sanctionsMatch, entityLabel, entityCategory, confidence, flags, screeningProvidersUsed, screenedAt, cacheHit, heuristicsStatus, heuristicsJobId, heuristicsDetectors, policyVersion, scoreVersion, blockingMatch, disposition, assessmentStatus, checkedLayers, layers, review, evidenceVersion, validity, evaluationId, vendorLayers);
+            return new ScreeningResponse(address, chain, coverage, riskScore, riskLevel, sanctionsMatch, entityLabel, entityCategory, confidence, flags, screeningProvidersUsed, screenedAt, cacheHit, heuristicsStatus, heuristicsJobId, heuristicsDetectors, policyVersion, scoreVersion, blockingMatch, disposition, assessmentStatus, checkedLayers, layers, review, evidenceVersion, validity, evaluationId, vendorLayers, scoreBreakdown, breakdownVersion, notAnalyzed, thresholdOutcome, thresholdOutcomeReason, thresholds);
         }
     }
 }

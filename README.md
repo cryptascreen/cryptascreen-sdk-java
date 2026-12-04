@@ -17,14 +17,14 @@ Same API surface as the [TypeScript SDK](https://github.com/cryptascreen/cryptas
 <dependency>
     <groupId>com.cryptascreen</groupId>
     <artifactId>cryptascreen-sdk</artifactId>
-    <version>0.2.1</version>
+    <version>0.3.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'com.cryptascreen:cryptascreen-sdk:0.2.1'
+implementation 'com.cryptascreen:cryptascreen-sdk:0.3.0'
 ```
 
 ## Quick Start
@@ -124,6 +124,30 @@ client.webhooks().getDeliveries("1");             // the last 50 deliveries of a
 // registering, deleting and test-sending an endpoint is done by a signed-in user in the app (an API key gets 403)
 ```
 
+### Score explanation and score levels
+
+A single-address result explains its score per layer and lists the layers that were not analyzed. A layer that was not analyzed is never a low-risk result.
+
+```java
+ScreeningResponse r = client.screening().screenAddress(
+        ScreenAddressRequest.builder().address(addr).chain("ethereum").build());
+if (r.scoreBreakdown() != null) {
+    for (ScoreLayerContribution l : r.scoreBreakdown().layers()) {
+        l.layer();          // SANCTIONS | SPECIAL_MEASURES | THREAT_INTEL | ENTITY_LABELS | ON_CHAIN
+        l.status();         // COMPLETE | PARTIAL | NOT_ANALYZED | NOT_CONFIGURED
+        l.contribution();   // points this layer adds to riskScore
+        l.reasons();        // the largest reasons, with codes and params (your application provides the wording)
+    }
+}
+r.notAnalyzed();            // layers or capabilities that were not analyzed, with a reason code
+r.thresholdOutcome();       // BELOW | REVIEW | BLOCK, from your organization's score levels
+r.thresholds();             // the levels that were applied
+```
+
+`scoreBreakdown` is null for results stored under an older scoring version. Read your organization's score levels with
+`client.settings().getScoreThresholds()` and their history with `getScoreThresholdAudit(limit)`; changing them needs a
+signed-in tenant administrator in the app.
+
 ### Account, capabilities, settings (read), monitoring
 
 These calls accept an API key (plans without a feature get 403 `feature_not_in_plan`). Changing settings (thresholds, name
@@ -132,7 +156,7 @@ matching, allow and block lists, vendor keys) needs a signed-in tenant administr
 ```java
 client.auth().me();                               // the calling identity (authMethod API_KEY)
 client.capabilities().get();                      // chains the API accepts + live layer state
-client.settings().getScoreThresholds();           // review / block thresholds (defaults 40 / 70)
+client.settings().getScoreThresholds();           // review / block score levels of your organization
 client.settings().getScoreThresholdAudit(20);     // also getNameMatching(), getNameMatchingAudit(), getNameLists(), getNameListAudit()
 client.settings().listVendorKeys();               // configured state, last four characters, fingerprint; never a key
 client.monitoring().getOverview();

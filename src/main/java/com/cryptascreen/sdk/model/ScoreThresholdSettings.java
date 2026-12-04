@@ -3,7 +3,7 @@
 package com.cryptascreen.sdk.model;
 
 /**
- * Tenant thresholds (defaults 40 / 70 until changed).
+ * Tenant thresholds.
  *
  * @param reviewAt reviewAt
  * @param blockAt blockAt

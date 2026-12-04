@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-12-04
+
+- Score explanation on `ScreeningResponse`: `scoreBreakdown` (per-layer contributions, reasons, caps and the arithmetic behind `riskScore`), `breakdownVersion` and `notAnalyzed` (layers or capabilities that were not analyzed; never a low-risk result). New records `ScoreBreakdown`, `ScoreLayerContribution`, `ScoreReason`, `ScoreArithmetic` and `NotAnalyzedItem`.
+- Score levels applied to a result: `thresholdOutcome` (`BELOW`, `REVIEW`, `BLOCK`), `thresholdOutcomeReason` and `thresholds` (`ThresholdsApplied`).
+- The `ScreeningResponse` record has six more components at the end; code that calls its constructor directly must pass them (use the builder). Score levels are read with `settings().getScoreThresholds()` and `getScoreThresholdAudit()`; the public API has no call to change them with an API key, so the SDK does not wrap one.
+- All new fields are optional and unknown fields are ignored.
+
 ## 0.2.1 - 2026-11-24
 
 Maintenance release. No API changes.
